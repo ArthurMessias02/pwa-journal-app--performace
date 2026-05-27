@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" href="icons/image.webp" type="image/webp">
+
+<title>Diário de Bordo</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#4CAF50">
+<meta
+  name="description"
+  content="Aplicação de diário de bordo desenvolvida para registrar atividades e praticar otimização de performance web."
+>
+
+</head>
+
+<body>
+<main>
+    <header>
+    <h1>Diário de Bordo</h1>
+    </header>
+
+<form id="entryForm">
+<label for="title">Título:</label>
+<input type="text" id="title" placeholder="Título" required>
+
+<label for="description">Descrição:</label>
+<textarea id="description" placeholder="Descrição" required></textarea>
+
+<label for="date">Data:</label>
+<input type="date" id="date" required>
+
+<button type="submit">Adicionar</button>
+
+</form>
+
+<ul id="entriesList"></ul>
+
+<script src="script.js"></script>
+</main>
+</body>
+</html>
