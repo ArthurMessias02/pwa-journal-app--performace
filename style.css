@@ -1,60 +1,180 @@
+/* style.css */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body {
-font-family: Arial;
-background: #f4f4f4;
-padding: 20px;
-max-width: 600px;
-margin: auto;
-min-height: 100vh;
+    min-height: 100vh;
+    background-color: #0a0c10;
+    color: #a8b2d1;
+    font-family: "Inter", "Segoe UI", sans-serif;
+
+    display: flex;
+    justify-content: center;
+    padding: 3rem 1.5rem;
 }
 
-h1 {
-text-align: center;
+main {
+    width: 100%;
+    max-width: 480px;
 }
 
-form {
-display: flex;
-flex-direction: column;
-gap: 10px;
-margin-bottom: 20px;
+header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #e6e9ef;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-family: "Fira Code", "Courier New", monospace;
 }
 
-input, textarea, button {
-padding: 10px;
-font-size: 16px;
+/* formulário */
+#entryForm {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+
+    background-color: #14171f;
+    border: 1px solid #2a2f3a;
+    border-radius: 6px;
+    padding: 1.75rem;
+
+    margin-bottom: 2rem;
 }
 
-button {
-background: #4CAF50;
-color: white;
-border: none;
-cursor: pointer;
+#entryForm label {
+    font-size: 0.85rem;
+    color: #8892b0;
+    margin-bottom: 0.4rem;
+    display: block;
+    font-family: "Fira Code", "Courier New", monospace;
 }
 
-button:hover {
-background: #45a049;
+#entryForm input,
+#entryForm textarea {
+    width: 100%;
+    background-color: #0a0c10;
+    border: 1px solid #2a2f3a;
+    border-radius: 4px;
+    padding: 0.7rem 0.9rem;
+
+    color: #e6e9ef;
+    font-size: 0.95rem;
+    font-family: inherit;
+
+    transition: border-color 0.2s ease;
 }
 
-li {
-background: white;
-padding: 10px;
-margin-bottom: 10px;
-border-radius: 5px;
-display: flex;
-justify-content: space-between;
-align-items: center;
+#entryForm textarea {
+    min-height: 90px;
+    resize: vertical;
 }
 
-.delete {
-background: #b00020;
-color: white;
-border: none;
-padding: 5px 10px;
-cursor: pointer;
+#entryForm input::placeholder,
+#entryForm textarea::placeholder {
+    color: #5a6272;
 }
 
-button:focus,
-input:focus,
-textarea:focus {
-outline: 2px solid #000;
-outline-offset: 2px;
+#entryForm input:focus,
+#entryForm textarea:focus {
+    outline: none;
+    border-color: #9ca3af;
+}
+
+/* estiliza o ícone nativo do input de data pra combinar com o tema escuro */
+#entryForm input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.7);
+    cursor: pointer;
+}
+
+#entryForm button[type="submit"] {
+    margin-top: 0.5rem;
+    padding: 0.85rem;
+
+    background-color: transparent;
+    border: 1px solid #9ca3af;
+    border-radius: 4px;
+
+    color: #9ca3af;
+    font-family: "Fira Code", "Courier New", monospace;
+    font-size: 0.95rem;
+    cursor: pointer;
+
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+#entryForm button[type="submit"]:hover {
+    background-color: rgba(156, 163, 175, 0.1);
+    color: #e6e9ef;
+}
+
+/* lista de entradas */
+#entriesList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+#entriesList li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    background-color: #14171f;
+    border: 1px solid #2a2f3a;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+
+    transition: border-color 0.2s ease;
+}
+
+#entriesList li:hover {
+    border-color: #9ca3af;
+}
+
+#entriesList li strong {
+    color: #e6e9ef;
+    font-size: 1rem;
+}
+
+#entriesList li small {
+    color: #8892b0;
+    font-family: "Fira Code", "Courier New", monospace;
+    font-size: 0.8rem;
+}
+
+#entriesList button.delete {
+    flex-shrink: 0;
+
+    background-color: transparent;
+    border: 1px solid #4a2a2a;
+    border-radius: 4px;
+    padding: 0.5rem 0.9rem;
+
+    color: #d88;
+    font-family: "Fira Code", "Courier New", monospace;
+    font-size: 0.8rem;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#entriesList button.delete:hover {
+    background-color: rgba(216, 136, 136, 0.1);
+    border-color: #d88;
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 2rem 1rem;
+    }
+
+    #entryForm {
+        padding: 1.25rem;
+    }
 }
