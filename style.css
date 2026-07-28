@@ -72,6 +72,14 @@ header h1 {
     min-height: 90px;
     resize: vertical;
 }
+#entryForm input[type="date"] {
+    width: 100%;
+    min-width: 0; /* evita que o input force overflow no container flex/grid */
+}
+#entryForm {
+    max-width: 100%;
+    overflow: hidden; /* fallback de segurança */
+}
 
 #entryForm input::placeholder,
 #entryForm textarea::placeholder {
